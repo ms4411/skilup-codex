@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>리듬광장</title>
+  <link rel="stylesheet" href="메인화면.css">
+</head>
+<body>
+  <div class="game-home">
+    <header class="topbar">
+      <a class="brand" href="메인화면.html" aria-label="리듬광장 홈"><span class="brand-mark">♫</span><span>리듬광장</span></a>
+      <div class="player-chip"><span class="online-dot"></span><span>오늘도 즐겁게!</span><b>Lv. 03</b></div>
+    </header>
+
+    <main class="home-layout">
+      <section class="room" aria-label="아바타의 음악 방">
+        <div class="room-window"><span class="window-star">✦</span><span class="window-moon">☾</span><span class="window-cloud cloud-one"></span><span class="window-cloud cloud-two"></span><span class="window-sill"></span></div>
+        <div class="room-shelf shelf-left"><span>♫</span><i></i><i></i><i></i></div>
+        <div class="room-shelf shelf-right"><span>✦</span><i></i><i></i></div>
+        <div class="room-title"><p class="eyebrow">MY LITTLE MUSIC ROOM</p><h1>어서 와요!</h1><p>오늘은 어떤 리듬에 도전할까요?</p></div>
+        <div class="stage-light"></div>
+        <div class="stage-disc"></div>
+        <span class="room-note note-a">♪</span><span class="room-note note-b">♫</span><span class="room-note note-c">✧</span>
+        <div class="avatar-wrap" aria-label="리듬광장 아바타">
+          <div class="avatar-shadow"></div>
+          <img class="avatar-art" src="../src/avatar-pixel.png" alt="별 장식 보라색 후드티를 입은 도트 아바타">
+          <div class="avatar-name">리듬 새싹 <span>✦ Lv. 03</span></div>
+        </div>
+        <div class="room-caption"><span class="beat-bars"><i></i><i></i><i></i><i></i></span> 콩콩, 오늘도 신나게!</div>
+      </section>
+
+      <aside class="side-menu" aria-label="게임 메뉴">
+        <div class="menu-heading"><p class="eyebrow">MAIN MENU</p><h2>무엇을 할까요?</h2></div>
+        <div class="avatar-summary">
+          <div class="summary-copy"><small>내 아바타</small><b>리듬 새싹 <span>Lv. 03</span></b><span class="summary-outfit">별 후드티 코디</span></div>
+        </div>
+        <button class="avatar-page-button" type="button" data-page="아바타 페이지"><span>✦</span> 아바타 자세히 보기 <b>↗</b></button>
+        <button class="menu-button play-button" type="button" data-page="곡 선택"><span class="menu-symbol">▶</span><span class="menu-copy"><b>게임 시작</b><small>과목과 곡을 골라요</small></span><span class="menu-arrow">↗</span></button>
+        <button class="menu-button" type="button" data-page="랭킹"><span class="menu-symbol rank-symbol">♛</span><span class="menu-copy"><b>랭킹</b><small>내 점수를 확인해요</small></span><span class="menu-arrow">›</span></button>
+        <button class="menu-button" type="button" data-page="광장"><span class="menu-symbol plaza-symbol">☻</span><span class="menu-copy"><b>광장</b><small>친구들과 만나요</small></span><span class="menu-arrow">›</span></button>
+        <button class="menu-button" type="button" data-page="마이페이지"><span class="menu-symbol my-symbol">✿</span><span class="menu-copy"><b>아바타 꾸미기</b><small>내 모습 바꾸기</small></span><span class="menu-arrow">›</span></button>
+        <div class="daily-quest"><span class="quest-icon">✧</span><div><small>오늘의 한마디</small><b>한 곡씩, 즐겁게!</b></div><span class="quest-sparkle">✦</span></div>
+      </aside>
+    </main>
+    <div class="home-footer"><span>리듬광장</span><i>·</i> 배우는 즐거움에 리듬을 더하다</div>
+  </div>
+  <div class="toast" id="notice" role="status" aria-live="polite"></div>
+  <script src="메인화면.js"></script>
+</body>
+</html>
+
+
+

@@ -1,0 +1,106 @@
+:root {
+  font-family: "Malgun Gothic", "맑은 고딕", sans-serif;
+  color: #302b51;
+  background: #f3efff;
+  --violet: #7865df;
+  --deep: #473a80;
+  --ink: #302b51;
+  --muted: #9690b2;
+}
+
+* { box-sizing: border-box; }
+body { min-width: 320px; min-height: 100vh; margin: 0; background: radial-gradient(ellipse at 50% 5%, #fff 0, #f7f4ff 45%, #ede9fc 100%); }
+button { font: inherit; }
+.game-home { max-width: 1440px; min-height: 100vh; margin: auto; padding: 0 52px 18px; }
+.topbar { height: 82px; display: flex; align-items: center; justify-content: space-between; }
+.brand { display: inline-flex; align-items: center; gap: 11px; color: var(--ink); font-size: 20px; font-weight: 900; text-decoration: none; letter-spacing: -.6px; }
+.brand-mark { width: 37px; height: 37px; display: grid; place-items: center; color: white; background: var(--violet); border-radius: 13px; font-size: 21px; box-shadow: 0 7px 18px #7865df40; }
+.player-chip { display: flex; align-items: center; gap: 9px; padding: 9px 13px; color: #77718f; background: #fff; border: 1px solid #eeebf8; border-radius: 30px; font-size: 11px; font-weight: 600; box-shadow: 0 5px 18px #554a8810; }
+.player-chip b { margin-left: 5px; padding: 5px 8px; color: #6451cb; background: #f0edff; border-radius: 20px; font-size: 10px; }
+.online-dot { width: 7px; height: 7px; background: #54c998; border-radius: 50%; }
+.home-layout { min-height: min(760px, calc(100vh - 124px)); display: grid; grid-template-columns: minmax(0, 1fr) 300px; gap: 26px; align-items: stretch; }
+.room { position: relative; min-height: 620px; overflow: hidden; background: linear-gradient(180deg, #dcd7ff 0%, #eeeaff 47%, #d5cafa 48%, #b6a7ec 100%); border: 1px solid #d7cff7; border-radius: 28px; box-shadow: 0 20px 55px #7160b31b, inset 0 0 80px #fff7; }
+.room::before { position: absolute; content: ""; inset: 0; background: linear-gradient(90deg, #ffffff25, transparent 20%, transparent 80%, #7763b513); pointer-events: none; }
+.room::after { position: absolute; content: ""; left: 0; right: 0; bottom: 0; height: 48%; background: repeating-linear-gradient(90deg, transparent 0 118px, #8f7bc11c 119px 121px), linear-gradient(180deg, #c0b3f0, #ad9be5); border-top: 2px solid #fff7; }
+.room-window { position: absolute; top: 40px; left: 50%; width: 220px; height: 150px; overflow: hidden; transform: translateX(-50%); background: linear-gradient(#7d7ce0, #b9aaf0); border: 10px solid #fff; border-bottom-width: 14px; border-radius: 95px 95px 8px 8px; box-shadow: 0 7px 0 #c3b9e8, 0 14px 28px #5e52921b; }
+.room-window::before { position: absolute; content: ""; top: 0; bottom: 0; left: 50%; width: 6px; background: #fff; transform: translateX(-50%); }.room-window::after { position: absolute; content: ""; top: 55%; left: 0; right: 0; height: 6px; background: #fff; }
+.window-star { position: absolute; top: 22px; left: 35px; color: #fff2a8; font-size: 18px; }.window-moon { position: absolute; top: 20px; right: 33px; color: #fff6c8; font-size: 29px; }
+.window-cloud { position: absolute; z-index: 1; bottom: 26px; left: 14px; width: 44px; height: 15px; background: #d4ceff; border-radius: 20px; }.window-cloud::before,.window-cloud::after { position: absolute; content: ""; bottom: 2px; width: 18px; height: 18px; background: inherit; border-radius: 50%; }.window-cloud::before { left: 8px; }.window-cloud::after { right: 4px; }.cloud-two { left: auto; right: 12px; bottom: 36px; transform: scale(.7); }
+.window-sill { position: absolute; z-index: 2; bottom: 0; left: -5px; right: -5px; height: 8px; background: #fff; }
+.room-shelf { position: absolute; z-index: 1; top: 185px; width: 80px; height: 8px; background: #a596dc; border-radius: 5px; }.shelf-left { left: 8%; }.shelf-right { right: 8%; width: 66px; }.room-shelf span { position: absolute; bottom: 6px; left: 2px; color: #f9aebc; font-size: 20px; }.room-shelf i { position: absolute; bottom: 7px; left: 25px; width: 12px; height: 21px; background: #f1c67c; border-radius: 4px 4px 2px 2px; }.room-shelf i:nth-of-type(2) { left: 43px; height: 27px; background: #88cbb6; }.room-shelf i:nth-of-type(3) { left: 61px; height: 17px; background: #f2a6b7; }
+.room-title { position: absolute; z-index: 2; top: 215px; left: 0; right: 0; text-align: center; }.eyebrow { margin: 0 0 9px; color: #8879cf; font-size: 9px; font-weight: 800; letter-spacing: 2px; }.room-title h1 { margin: 0; color: #453a76; font-size: 30px; letter-spacing: -1.3px; }.room-title p:last-child { margin: 8px 0 0; color: #81799f; font-size: 12px; }
+.stage-light { position: absolute; z-index: 1; bottom: 72px; left: 50%; width: 410px; height: 360px; background: radial-gradient(ellipse, #fff9 0%, #fff5 32%, #fff0 70%); transform: translateX(-50%); }
+.stage-disc { position: absolute; z-index: 2; bottom: 51px; left: 50%; width: min(470px, 70%); height: 92px; background: radial-gradient(ellipse, #eee9ff 0%, #d4c9ff 55%, #b4a3eb 56%, #c1b4f2 72%, #a28fdd 73%, #b19fe8 100%); border-radius: 50%; transform: translateX(-50%); box-shadow: 0 13px 0 #9582d1; }
+.avatar-wrap { position: absolute; z-index: 3; bottom: 95px; left: 50%; width: 185px; height: 285px; display: flex; justify-content: center; transform: translateX(-50%); }
+.avatar { position: absolute; top: 35px; left: 31px; width: 122px; height: 190px; transform-origin: center bottom; animation: dance 2.7s ease-in-out infinite; }
+.face { position: absolute; z-index: 2; top: 22px; left: 26px; width: 70px; height: 73px; background: #ffd2b2; border-radius: 45% 45% 48% 48%; }
+.hair { position: absolute; z-index: 3; top: 13px; left: 20px; width: 82px; height: 39px; background: #463b76; border-radius: 45px 48px 16px 15px; transform: rotate(-3deg); }.hair::after { position: absolute; content: ""; left: 13px; bottom: -12px; width: 24px; height: 28px; background: #463b76; border-radius: 50%; }
+.eye { position: absolute; top: 32px; width: 5px; height: 7px; background: #37334f; border-radius: 50%; }.eye-left { left: 20px; }.eye-right { right: 20px; }.cheek { position: absolute; top: 43px; width: 10px; height: 5px; background: #f49b96; border-radius: 50%; opacity: .75; }.cheek-left { left: 10px; }.cheek-right { right: 10px; }.smile { position: absolute; left: 31px; top: 45px; width: 9px; height: 5px; border-bottom: 2px solid #bd6c68; border-radius: 50%; }
+.body { position: absolute; top: 88px; left: 20px; width: 84px; height: 70px; background: #8877f4; border-radius: 27px 27px 17px 17px; }.shirt-star { position: absolute; left: 35px; top: 19px; color: #ffda77; font-size: 19px; }.arm { position: absolute; top: 97px; width: 20px; height: 61px; background: #ffd2b2; border-radius: 14px; }.arm-left { left: 7px; transform: rotate(20deg); }.arm-right { right: 4px; transform: rotate(-27deg); }.leg { position: absolute; top: 148px; width: 26px; height: 38px; background: #514a82; border-radius: 9px 9px 12px 12px; }.leg-left { left: 32px; transform: rotate(5deg); }.leg-right { right: 31px; transform: rotate(-5deg); }
+.avatar-shadow { position: absolute; bottom: 45px; width: 105px; height: 14px; background: #7869b644; border-radius: 50%; filter: blur(2px); }.avatar-name { position: absolute; bottom: 4px; min-width: 126px; padding: 8px 12px; color: #51477f; background: #fff; border: 1px solid #ede8ff; border-radius: 20px; text-align: center; font-size: 11px; font-weight: 800; box-shadow: 0 6px 15px #50428218; }.avatar-name span { margin-left: 5px; color: #8a7ad8; font-size: 9px; }
+.room-note { position: absolute; z-index: 2; color: #fff; text-shadow: 0 3px 10px #7865df55; animation: note-float 2.8s ease-in-out infinite; }.note-a { top: 48%; left: 24%; font-size: 35px; }.note-b { top: 52%; right: 22%; color: #ffdb83; font-size: 28px; animation-delay: .5s; }.note-c { top: 60%; left: 32%; color: #ffb9c8; font-size: 21px; animation-delay: 1s; }
+.room-caption { position: absolute; z-index: 3; right: 20px; bottom: 20px; display: flex; align-items: center; gap: 8px; padding: 9px 12px; color: #756b9d; background: #fff9; border: 1px solid #fff; border-radius: 20px; font-size: 10px; }
+.beat-bars { display: flex; align-items: center; gap: 2px; height: 15px; }.beat-bars i { width: 3px; height: 7px; background: #8b7be0; border-radius: 3px; }.beat-bars i:nth-child(2) { height: 13px; }.beat-bars i:nth-child(3) { height: 10px; }.beat-bars i:nth-child(4) { height: 5px; }
+.side-menu { display: flex; flex-direction: column; justify-content: center; gap: 12px; padding: 25px 18px; background: #fff; border: 1px solid #edeaf7; border-radius: 25px; box-shadow: 0 16px 45px #6454a011; }.menu-heading { padding: 0 7px 9px; }.menu-heading .eyebrow { margin-bottom: 7px; font-size: 8px; }.menu-heading h2 { margin: 0; color: var(--ink); font-size: 20px; letter-spacing: -.8px; }
+.menu-button { width: 100%; min-height: 65px; display: flex; align-items: center; gap: 12px; padding: 10px 12px; color: var(--ink); text-align: left; background: #fff; border: 1px solid #efedf6; border-radius: 15px; cursor: pointer; transition: transform .18s, border-color .18s, box-shadow .18s; }.menu-button:hover { transform: translateX(-3px); border-color: #d9d2ff; box-shadow: 0 7px 15px #5c4e9710; }.play-button { color: #fff; background: linear-gradient(110deg, #7865df, #8f7ce8); border-color: transparent; box-shadow: 0 8px 18px #7865df35; }.play-button:hover { border-color: transparent; box-shadow: 0 10px 22px #7865df50; }
+.menu-symbol { width: 36px; height: 36px; flex: 0 0 36px; display: grid; place-items: center; color: #6955d8; background: #f0edff; border-radius: 12px; font-size: 15px; }.play-button .menu-symbol { color: #7964df; background: #fff; font-size: 13px; }.rank-symbol { color: #d79b2c; background: #fff6e3; }.plaza-symbol { color: #36a57b; background: #eaf8f1; }.my-symbol { color: #de6d98; background: #fff0f5; }
+.menu-copy { flex: 1; }.menu-copy b,.menu-copy small { display: block; }.menu-copy b { font-size: 12px; font-weight: 800; }.menu-copy small { margin-top: 4px; color: #9995ac; font-size: 9px; }.play-button .menu-copy small { color: #e7e1ff; }.menu-arrow { color: #aaa5bc; font-size: 18px; }.play-button .menu-arrow { color: white; }
+.daily-quest { display: flex; align-items: center; gap: 10px; margin-top: 5px; padding: 14px 12px; background: #f6f3ff; border-radius: 14px; }.quest-icon { width: 29px; height: 29px; display: grid; place-items: center; color: #fff; background: #b2a4f0; border-radius: 10px; }.daily-quest div { flex: 1; }.daily-quest small,.daily-quest b { display: block; }.daily-quest small { color: #9b95b3; font-size: 8px; }.daily-quest b { margin-top: 3px; color: #62578d; font-size: 10px; }.quest-sparkle { color: #f2b749; }
+.home-footer { padding: 15px 0 0; color: #aaa5be; text-align: center; font-size: 9px; }.home-footer span { color: #8175b4; font-weight: 800; }.home-footer i { padding: 0 5px; font-style: normal; }
+.toast { position: fixed; z-index: 10; left: 50%; bottom: 28px; padding: 13px 18px; color: #fff; background: #302b51; border-radius: 12px; font-size: 13px; opacity: 0; pointer-events: none; transform: translate(-50%, 12px); transition: opacity .2s, transform .2s; }.toast.show { opacity: 1; transform: translate(-50%, 0); }
+@keyframes dance { 0%,100% { transform: rotate(-2deg) translateY(0); } 50% { transform: rotate(2deg) translateY(-8px); } } @keyframes note-float { 0%,100% { transform: translateY(3px) rotate(-8deg); } 50% { transform: translateY(-12px) rotate(8deg); } }
+@media (max-width: 900px) { .game-home { padding: 0 22px 14px; }.home-layout { grid-template-columns: minmax(0,1fr) 270px; gap: 15px; }.room { min-height: 600px; }.side-menu { padding: 20px 13px; }.room-window { width: 190px; height: 135px; }.room-title { top: 200px; } }
+@media (max-width: 680px) { .game-home { padding: 0 14px 16px; }.topbar { height: 70px; }.player-chip { padding: 7px 9px; font-size: 9px; }.home-layout { min-height: auto; grid-template-columns: 1fr; }.room { min-height: 540px; }.side-menu { display: grid; grid-template-columns: 1fr 1fr; gap: 9px; padding: 17px 13px; }.menu-heading { grid-column: 1 / -1; padding: 0 4px 2px; }.menu-button { min-height: 62px; gap: 8px; padding: 8px; }.menu-symbol { width: 31px; height: 31px; flex-basis: 31px; }.menu-copy b { font-size: 10px; }.menu-copy small { font-size: 8px; }.daily-quest { grid-column: 1 / -1; margin-top: 0; }.stage-disc { width: 78%; }.room-note.note-a { left: 14%; }.room-note.note-b { right: 14%; } }
+@media (max-width: 390px) { .room { min-height: 500px; }.room-window { top: 30px; }.room-title { top: 183px; }.room-title h1 { font-size: 25px; }.avatar-wrap { bottom: 75px; transform: translateX(-50%) scale(.9); }.menu-button { gap: 6px; }.menu-copy small { display: none; } }
+
+/* 기본 아바타를 별 후드티 도트 캐릭터로 꾸민다. */
+.pixel-avatar .hair { top: 17px; left: 17px; width: 88px; height: 37px; background: #403269; border: 4px solid #30264f; border-radius: 0; clip-path: polygon(8% 20%, 18% 20%, 18% 0, 40% 0, 40% 12%, 68% 12%, 68% 0, 88% 0, 88% 20%, 100% 20%, 100% 76%, 82% 76%, 82% 100%, 18% 100%, 18% 76%, 0 76%, 0 38%, 8% 38%); transform: none; }
+.pixel-avatar .hair::after { left: -7px; bottom: -13px; width: 16px; height: 18px; background: #403269; border: 3px solid #30264f; border-radius: 0; }
+.pixel-avatar .hair-star { position: absolute; z-index: 4; top: -3px; left: 8px; color: #ffd74f; font-size: 18px; text-shadow: 2px 2px #e9a938; }
+.pixel-avatar .face { top: 29px; left: 28px; width: 66px; height: 65px; background: #ffd0aa; border: 3px solid #cf896f; border-radius: 0; clip-path: polygon(12% 0, 88% 0, 88% 12%, 100% 12%, 100% 82%, 88% 82%, 88% 100%, 12% 100%, 12% 88%, 0 88%, 0 18%, 12% 18%); }
+.pixel-avatar .eye { top: 29px; width: 6px; height: 8px; background: #35264c; border-radius: 0; }.pixel-avatar .cheek { top: 42px; width: 9px; height: 5px; border-radius: 0; }.pixel-avatar .smile { top: 43px; left: 30px; width: 8px; height: 5px; border-bottom: 2px solid #a85f63; border-radius: 0; }
+.pixel-avatar .body { top: 91px; left: 17px; width: 88px; height: 68px; background: #6f4bb5; border: 4px solid #493376; border-radius: 0; clip-path: polygon(18% 0, 82% 0, 82% 10%, 100% 10%, 100% 86%, 82% 86%, 82% 100%, 18% 100%, 18% 86%, 0 86%, 0 10%, 18% 10%); }
+.pixel-avatar .shirt-star { left: 33px; top: 17px; color: #ffdc54; font-size: 21px; text-shadow: 2px 2px #d89431; }
+.pixel-avatar .arm { top: 101px; width: 19px; height: 52px; background: #ffd0aa; border: 3px solid #cf896f; border-radius: 0; clip-path: polygon(15% 0, 85% 0, 85% 14%, 100% 14%, 100% 86%, 85% 86%, 85% 100%, 15% 100%, 15% 86%, 0 86%, 0 14%, 15% 14%); }
+.pixel-avatar .arm-left { left: 3px; transform: rotate(18deg); }.pixel-avatar .arm-right { right: 1px; transform: rotate(-18deg); }
+.pixel-avatar .leg { top: 151px; width: 28px; height: 35px; background: #392b5b; border: 3px solid #29203f; border-radius: 0; }.pixel-avatar .leg::after { position: absolute; content: ""; left: -5px; bottom: -8px; width: 31px; height: 9px; background: #f5bd43; border: 2px solid #9a632e; box-shadow: 0 4px #392b5b; }
+
+/* 생성한 도트 아바타 이미지를 무대 중앙에 놓는다. */
+.avatar-art { position: absolute; z-index: 2; top: 21px; left: 50%; width: 184px; height: 220px; object-fit: contain; image-rendering: pixelated; filter: drop-shadow(0 8px 0 #7869b622); transform: translateX(-50%); }
+@media (max-width: 390px) { .avatar-art { top: 18px; width: 165px; height: 198px; } }
+
+/* 방 배경을 아바타와 어울리는 픽셀 게임 공간으로 바꾼다. */
+body { background-color: #ebe5ff; background-image: repeating-linear-gradient(0deg, transparent 0 31px, #cbbff31a 32px), repeating-linear-gradient(90deg, transparent 0 31px, #cbbff31a 32px); }
+.room { background-color: #c5b8f0; background-image: linear-gradient(180deg, #d8d0fb 0 46%, #c9bcf1 46% 48%, #bba9e9 48% 100%); border: 5px solid #8c78c7; border-radius: 8px; box-shadow: 0 9px 0 #7663b6, inset 0 0 0 4px #eee9ff; }
+.room::before { background-image: radial-gradient(#fff4 2px, transparent 2px); background-size: 32px 32px; opacity: .55; }
+.room::after { height: 48%; background-color: #b6a4e8; background-image: repeating-linear-gradient(90deg, transparent 0 47px, #8d78c833 48px 50px), repeating-linear-gradient(0deg, transparent 0 31px, #8d78c822 32px 34px), linear-gradient(180deg, #c1b2ed, #ae9ae1); border-top: 5px solid #8975c5; }
+.room-window { background-color: #7774d1; background-image: linear-gradient(180deg, #7774d1 0 48%, #a69be5 48% 100%); border: 9px solid #fff0c7; border-bottom-width: 12px; border-radius: 0; box-shadow: 0 8px 0 #9c87d0, 8px 8px 0 #6d5ca7; }
+.room-window::before { width: 8px; background: #fff0c7; transform: translateX(-50%); }.room-window::after { height: 8px; background: #fff0c7; }
+.window-cloud { height: 12px; border-radius: 0; box-shadow: 8px -8px 0 -1px #d4ceff, 20px -8px 0 -1px #d4ceff, 28px 0 #d4ceff; }
+.window-cloud::before,.window-cloud::after { display: none; }
+.window-sill { height: 10px; background: #fff0c7; }
+.room-shelf { height: 8px; border-radius: 0; box-shadow: 0 5px 0 #806db8; }.room-shelf i { border-radius: 0; box-shadow: 3px 3px 0 #574884; }
+.stage-light { width: 380px; height: 340px; background: #fff2; clip-path: polygon(38% 0, 62% 0, 94% 100%, 6% 100%); }
+.stage-disc { width: min(430px, 70%); height: 70px; background: repeating-linear-gradient(0deg, #e5dcff 0 14px, #d2c4f5 14px 28px); border: 6px solid #8975c5; border-radius: 0; clip-path: polygon(12% 0, 88% 0, 88% 12%, 96% 12%, 96% 28%, 100% 28%, 100% 72%, 96% 72%, 96% 88%, 88% 88%, 88% 100%, 12% 100%, 12% 88%, 4% 88%, 4% 72%, 0 72%, 0 28%, 4% 28%, 4% 12%, 12% 12%); box-shadow: 0 10px 0 #7663b6; }
+.room-title h1 { text-shadow: 3px 3px 0 #c5b8f0; }
+.room-caption { background: #fff0c7; border: 3px solid #8c78c7; border-radius: 4px; box-shadow: 4px 4px 0 #7663b6; }
+
+/* 생성한 픽셀 방 그림을 무대 배경으로 사용한다. */
+.room { background: #563b84 url("../src/pixel-room-bg.png") center center / cover no-repeat; }
+.room::before, .room::after { display: none; }
+.room-window, .room-shelf, .stage-light, .stage-disc, .room-note { display: none; }
+.room-title { top: 22px; left: 50%; right: auto; width: max-content; max-width: calc(100% - 28px); padding: 10px 18px; background: #39285ee8; border: 3px solid #f5c553; box-shadow: 5px 5px 0 #24193f; transform: translateX(-50%); }
+.room-title .eyebrow { color: #f5ce70; }.room-title h1 { color: #fff3cb; text-shadow: 2px 2px #39285e; }.room-title p:last-child { color: #eee2ff; }
+
+/* 아바타 발끝을 배경 무대에 맞추고 캐릭터를 더 크게 보인다. */
+.avatar-art { top: auto; bottom: 36px; width: 250px; height: 300px; }
+.avatar-name { bottom: 2px; }
+.room { background-position: center 52%; }
+@media (max-width: 680px) { .avatar-art { bottom: 34px; width: 225px; height: 275px; } .room { background-position: center 54%; } }
+@media (max-width: 390px) { .avatar-art { top: auto; bottom: 32px; width: 205px; height: 255px; } .room { background-position: center 54%; } }
+
+/* 배경 그림의 단상 높이에 맞춰 아바타를 올리고 크기를 보정한다. */
+.avatar-wrap { bottom: 134px; }
+.avatar-art { bottom: 36px; width: 300px; height: 350px; }
+@media (max-width: 680px) { .avatar-wrap { bottom: 112px; }.avatar-art { bottom: 34px; width: 260px; height: 310px; } }
+@media (max-width: 390px) { .avatar-wrap { bottom: 103px; }.avatar-art { bottom: 32px; width: 230px; height: 285px; } }
