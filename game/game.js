@@ -19,7 +19,6 @@ const beatDurations = Array.from({ length: totalBeats }, (_, index) =>
 const beatTimes = [0];
 beatDurations.forEach((duration) => beatTimes.push(beatTimes[beatTimes.length - 1] + duration));
 const totalDuration = beatTimes[totalBeats];
-const hitWindows = { 쉬움: 210, 보통: 160, 어려움: 115 };
 const ratingPoints = { perfect: 100, great: 85, good: 65 };
 
 const gameArena = document.querySelector("#gameArena");
@@ -125,16 +124,6 @@ function getBeatAtTime(elapsed) {
   return low;
 }
 
-function findNearestTargetBeat(elapsed) {
-  const targetPhase = 0.81;
-  let nearest = { index: 0, difference: Infinity };
-  for (let index = 0; index < totalBeats; index += 1) {
-    const targetTime = beatTimes[index] + beatDurations[index] * targetPhase;
-    const difference = Math.abs(elapsed - targetTime);
-    if (difference < nearest.difference) nearest = { index, difference };
-  }
-  return nearest;
-}
 referenceToggle.addEventListener("change", () => {
   gameArena.classList.toggle("show-reference-points", referenceToggle.checked);
 });
@@ -281,25 +270,19 @@ function hitMonster() {
   }
 
   const elapsed = now - startAt;
-  const nearestBeat = findNearestTargetBeat(elapsed);
-  const beatIndex = nearestBeat.index;
+  const beatIndex = getBeatAtTime(elapsed);
   const target = findNearestMonsterToPerfect();
   const targetMonster = target?.monster || null;
+  const monsterBeat = Number(targetMonster?.dataset.spawnBeat);
+  const targetBeat = Number.isInteger(monsterBeat) ? monsterBeat : beatIndex;
 
   if (!targetMonster) {
     if (beatIndex >= 0 && beatIndex < totalBeats) registerInputMiss(beatIndex);
     return;
   }
 
-  if (beatIndex < 0 || beatIndex >= totalBeats || hitBeats.has(beatIndex) ||
-      missedBeats.has(beatIndex) || beatIndex !== currentBeat) {
-    registerClickedMonsterMiss(beatIndex, targetMonster);
-    return;
-  }
-
-  const difference = nearestBeat.difference;
-  const windowSize = hitWindows[difficulty] || hitWindows["쉬움"];
-  if (difference > windowSize) {
+  if (beatIndex < 0 || beatIndex >= totalBeats || targetBeat < 0 ||
+      targetBeat >= totalBeats || hitBeats.has(targetBeat)) {
     registerClickedMonsterMiss(beatIndex, targetMonster);
     return;
   }
@@ -316,7 +299,10 @@ function hitMonster() {
     return;
   }
 
+  missedBeats.delete(beatIndex);
+  missedBeats.delete(targetBeat);
   hitBeats.add(beatIndex);
+  hitBeats.add(targetBeat);
   hitCount += 1;
   combo += 1;
   score += ratingPoints[rating];
@@ -444,6 +430,10 @@ retryButton.addEventListener("click", startGame);
 startButton.addEventListener("click", startGame);
 updateScore();
 startGame();
+
+
+
+
 
 
 
