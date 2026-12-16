@@ -80,7 +80,7 @@ backToSongs.addEventListener("click", (event) => {
 selectSongButton.addEventListener("click", returnToSongs);
 homeLink.addEventListener("click", (event) => {
   event.preventDefault();
-  window.location.replace("../home/home.html");
+  window.location.replace("../home/index.html");
 });
 
 function getJudgementRanges(laneWidth) {
