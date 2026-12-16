@@ -161,3 +161,21 @@ body { background-color: #ebe5ff; background-image: repeating-linear-gradient(0d
 @media (max-width: 900px) { .avatar-wrap { width: 240px; height: 300px; }.avatar-art { width: 170px; height: 170px; } }
 @media (max-width: 680px) { .avatar-wrap { width: 300px; height: 320px; top: 46%; }.avatar-art { width: 250px; height: 250px; bottom: 14px; } }
 @media (max-width: 390px) { .avatar-wrap { width: 260px; height: 290px; top: 46%; }.avatar-art { width: 220px; height: 220px; bottom: 12px; } }
+
+/* 방과 메뉴 비율을 1:3으로 두고 메뉴 버튼을 세 칸씩 두 줄로 놓는다. */
+.home-layout { grid-template-columns: minmax(0, 1fr) minmax(0, 3fr); }
+.side-menu { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); align-content: center; gap: 12px; }
+.menu-heading, .avatar-summary { grid-column: 1 / -1; }
+.menu-button { min-width: 0; width: 100%; }
+.menu-copy { min-width: 0; }
+.menu-copy b { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+@media (max-width: 900px) { .home-layout { grid-template-columns: minmax(190px, 1fr) minmax(0, 3fr); } }
+@media (max-width: 680px) { .home-layout { grid-template-columns: 1fr; }.side-menu { grid-template-columns: repeat(3, minmax(0, 1fr)); }.menu-heading, .avatar-summary { grid-column: 1 / -1; }.menu-button { min-height: 62px; flex-direction: column; justify-content: center; gap: 5px; padding: 7px 4px; text-align: center; }.menu-copy small, .menu-arrow { display: none; }.menu-symbol { width: 30px; height: 30px; flex-basis: 30px; margin: 0; }.menu-copy b { max-width: 100%; font-size: 9px; } }
+@media (max-width: 390px) { .menu-button { min-height: 58px; }.menu-copy b { font-size: 8px; } }
+
+/* 캐릭터를 방 너비의 80%로 맞춘다. */
+.avatar-wrap { top: 50%; left: 50%; bottom: auto; width: 100%; height: 100%; transform: translate(-50%, -50%); transition: none; }
+.avatar-art { top: 50%; left: 50%; bottom: auto; width: 80%; height: 80%; transform: translate(-50%, -50%); }
+
+/* 방 안쪽에서 중심이 밝게 보이는 원형 그라데이션을 사용한다. */
+.room { background: radial-gradient(circle at 50% 42%, #c8b5ff 0%, #8a6bd0 48%, #624899 76%, #44316f 100%); }

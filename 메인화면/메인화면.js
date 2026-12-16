@@ -21,14 +21,35 @@ function showAvatarAction(button) {
   window.requestAnimationFrame(() => avatar.classList.add('is-acting'));
 }
 
-function resetAvatarAction() {
-  avatar.classList.remove('is-acting');
-  delete avatar.dataset.action;
-}
 
 actionButtons.forEach((button) => {
   button.addEventListener('pointerenter', () => showAvatarAction(button));
-  button.addEventListener('pointerleave', resetAvatarAction);
   button.addEventListener('focus', () => showAvatarAction(button));
-  button.addEventListener('blur', resetAvatarAction);
 });
+
+const room = document.querySelector('.room');
+
+const homeLayout = document.querySelector('.home-layout');
+
+// 방 높이의 80%를 기준으로 크기를 정하고 필요한 만큼 방을 넓힌다.
+function resizeAvatar() {
+  homeLayout.style.gridTemplateColumns = '';
+  const size = Math.floor(room.clientHeight * 0.8);
+  const roomWidth = room.clientWidth;
+
+  if (size > roomWidth) {
+    const expandedWidth = size + 24;
+    const isNarrow = window.matchMedia('(max-width: 680px)').matches;
+    homeLayout.style.gridTemplateColumns = isNarrow
+      ? `${expandedWidth}px`
+      : `${expandedWidth}px minmax(0, 3fr)`;
+  }
+
+  avatar.style.width = `${size}px`;
+  avatar.style.height = `${size}px`;
+}
+
+resizeAvatar();
+window.addEventListener('resize', resizeAvatar);
+
+
