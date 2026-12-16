@@ -179,3 +179,34 @@ body { background-color: #ebe5ff; background-image: repeating-linear-gradient(0d
 
 /* 방 안쪽에서 중심이 밝게 보이는 원형 그라데이션을 사용한다. */
 .room { background: radial-gradient(circle at 50% 42%, #c8b5ff 0%, #8a6bd0 48%, #624899 76%, #44316f 100%); }
+
+/* 내 기록을 메인 화면 위에 겹쳐 보여준다. */
+.records-overlay { position: fixed; z-index: 20; inset: 0; display: grid; place-items: center; padding: 18px; background: #231b3ca8; backdrop-filter: blur(5px); }
+.records-overlay[hidden] { display: none; }
+.records-card { width: min(520px, 100%); max-height: min(720px, calc(100vh - 36px)); display: flex; flex-direction: column; padding: 25px; overflow: hidden; color: #302b51; background: #fff; border: 2px solid #d9d1fb; border-radius: 22px; box-shadow: 0 22px 70px #21164355; }
+.records-header, .records-list-heading { display: flex; align-items: center; justify-content: space-between; }
+.records-eyebrow { margin: 0 0 5px; color: #8979d1; font-size: 9px; font-weight: 800; letter-spacing: 2px; }
+.records-header h2 { margin: 0; font-size: 24px; }
+.records-close { width: 36px; height: 36px; color: #696183; background: #f4f1ff; border: 0; border-radius: 11px; cursor: pointer; font-size: 24px; }
+.records-summary { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin: 20px 0; }
+.records-summary div { padding: 14px; background: #f5f2ff; border: 1px solid #e9e3ff; border-radius: 14px; }
+.records-summary span, .records-summary b { display: block; }
+.records-summary span { color: #8d87a4; font-size: 10px; }
+.records-summary b { margin-top: 6px; color: #624fd0; font-size: 19px; }
+.records-list-section { min-height: 0; overflow: hidden; }
+.records-list-heading { padding: 0 2px 9px; }
+.records-list-heading h3 { margin: 0; font-size: 13px; }
+.records-list-heading span { color: #a39db6; font-size: 9px; }
+.records-list { display: flex; flex-direction: column; gap: 7px; max-height: 330px; margin: 0; padding: 0 3px 2px 0; overflow-y: auto; list-style: none; }
+.record-row { min-height: 48px; display: flex; align-items: center; gap: 11px; padding: 7px 10px; background: #fbfaff; border: 1px solid #efedf6; border-radius: 11px; }
+.record-rank { width: 27px; height: 27px; display: grid; flex: 0 0 27px; place-items: center; color: #7664d2; background: #efecff; border-radius: 8px; font-size: 10px; font-weight: 900; }
+.record-row:nth-child(1) .record-rank { color: #9a6914; background: #fff1cb; }
+.record-details { min-width: 0; flex: 1; }
+.record-details b, .record-details small { display: block; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.record-details b { font-size: 10px; }
+.record-details small { margin-top: 3px; color: #a29db3; font-size: 9px; }
+.record-score { color: #5b4db5; font-size: 12px; white-space: nowrap; }
+.record-empty { padding: 25px 12px; color: #938da9; background: #faf9ff; border: 1px dashed #dcd6ed; border-radius: 12px; text-align: center; font-size: 11px; }
+.records-done { min-height: 42px; margin-top: 16px; color: #fff; background: #7865df; border: 0; border-radius: 12px; cursor: pointer; font-weight: 800; }
+.records-done:hover { background: #6653ca; }
+@media (max-width: 520px) { .records-card { padding: 18px; border-radius: 17px; }.records-header h2 { font-size: 21px; }.records-summary { margin: 15px 0; }.records-list { max-height: min(300px, 38vh); } }

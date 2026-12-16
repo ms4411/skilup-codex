@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>광장 | 리듬광장</title>
+  <link rel="stylesheet" href="plaza.css">
+</head>
+<body>
+  <main class="plaza" id="plaza">
+    <header class="plaza-topbar">
+      <a class="home-link" href="../home/home.html" aria-label="메인 화면으로 돌아가기"><span>♫</span> 리듬광장</a>
+      <div class="location-chip"><span class="sun-dot"></span><div><b>초록빛 공원</b><small>함께 걷는 광장</small></div></div>
+    </header>
+
+    <section class="control-hint" aria-label="이동 방법">
+      <span class="hint-icon">⌨</span>
+      <div><b>공원을 둘러보세요</b><small>방향키 또는 W A S D로 이동</small></div>
+      <div class="key-grid" aria-hidden="true"><i>↑</i><span><i>←</i><i>↓</i><i>→</i></span></div>
+    </section>
+
+    <div class="player" id="player" role="group" aria-label="방향키로 움직이는 내 아바타">
+      <div class="chat-stack" id="chatMessages" aria-live="polite"></div>
+      <div class="player-shadow"></div>
+      <div class="player-sprite" id="playerSprite" data-direction="down"></div>
+      <div class="player-name">리듬 새싹 <span>Lv. 03</span></div>
+    </div>
+
+    <section class="chat-panel" aria-label="광장 채팅">
+      <form class="chat-form" id="chatForm">
+        <label class="visually-hidden" for="chatInput">채팅 메시지</label>
+        <input id="chatInput" name="message" type="text" maxlength="80" placeholder="메시지를 입력하고 Enter를 누르세요" autocomplete="off">
+      </form>
+    </section>
+  </main>
+  <script src="plaza.js"></script>
+</body>
+</html>

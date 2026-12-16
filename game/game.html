@@ -9,37 +9,64 @@
 <body>
   <div class="game-shell">
     <header class="topbar">
-      <a class="brand" href="../home/home.html"><span class="brand-mark">♫</span> 리듬광장</a>
+      <a class="brand" href="../home/home.html"><span class="brand-mark">♫</span><span>리듬광장</span></a>
       <a class="back-link" id="backToSongs" href="../song-selection/song-selection.html">← 곡 선택</a>
     </header>
-    <main class="game-layout">
-      <section class="play-area">
-        <div class="track-info"><span class="subject-tag">RHYTHM</span><div><h1 id="songTitle">별빛 받아쓰기</h1><p id="difficultyLabel">쉬움 · 82 BPM</p></div><span class="question-counter" id="beatCounter">0 / 24</span></div>
-        <div class="rhythm-stage">
-          <div class="beat-orb" id="beatOrb"><span>♫</span></div>
-          <p class="beat-label" id="beatLabel">게임 시작을 눌러 준비하세요</p>
-          <div class="beat-track"><span class="beat-marker"></span><span class="beat-progress" id="beatProgress"></span></div>
-        </div>
-        <section class="tap-panel">
-          <p class="eyebrow">FEEL THE BEAT</p>
-          <h2>빛이 맞춰지는 순간 눌러요</h2>
-          <p>박자에 가까울수록 높은 점수를 얻어요.</p>
-          <button class="tap-button" id="tapButton" type="button" disabled><span>♫</span> 박자 누르기 <kbd>SPACE</kbd></button>
-          <p class="tap-feedback" id="tapFeedback" role="status">시작 버튼을 누르면 카운트가 시작돼요.</p>
-        </section>
+    <main class="game-arena" id="gameArena">
+      <div class="stage-glow" aria-hidden="true"></div>
+      <section class="track-info" aria-label="현재 곡 정보">
+        <span class="eyebrow">RHYTHM STAGE</span>
+        <h1 id="songTitle">별빛 받아쓰기</h1>
+        <p id="difficultyLabel">쉬움 · 82 BPM</p>
       </section>
-      <aside class="score-panel">
-        <div class="score-avatar"><img src="../src/avatar-pixel.png" alt="별 후드티 도트 아바타"></div>
-        <p class="eyebrow">PLAYER SCORE</p>
-        <div class="score-number" id="scoreValue">0000</div>
-        <div class="score-line"><span>성공한 박자</span><b id="hitValue">0</b></div>
-        <div class="score-line"><span>최고 콤보</span><b id="comboValue">0</b></div>
+      <div class="stage-cue" id="beatLabel" role="status">시작 버튼을 눌러 몬스터를 맞이하세요!</div>
+      <div class="battle-lane" aria-hidden="true">
+        <span class="lane-glow"></span>
+        <span class="judgement-range-map" id="judgementRangeMap" aria-hidden="true"></span>
+        <span class="avatar-center-marker" aria-hidden="true"></span>
+        <span class="beat-marker"></span>
+
+      </div>
+      <div class="range-legend" id="rangeLegend" role="list" aria-label="판정 범위" aria-hidden="true">
+        <span class="legend-perfect" role="listitem">Perfect</span>
+        <span class="legend-great" role="listitem">Great</span>
+        <span class="legend-good" role="listitem">Good</span>
+        <span class="legend-miss" role="listitem">Miss</span>
+      </div>
+      <div class="avatar" id="avatar" role="img" aria-label="별 후드티 아바타">
+        <span class="avatar-sprite"></span>
+
+        <span class="avatar-shadow"></span>
+        <span class="avatar-combo" id="comboValue" aria-live="polite"></span>
+      </div>
+      <div class="monster-layer" id="monsterLayer" aria-live="off"></div>
+      <div class="impact" id="impact" aria-hidden="true"></div>
+      <div class="countdown" id="countdown" aria-live="assertive" hidden>3</div>
+      <button class="tap-button" id="tapButton" type="button" disabled>
+        <span>박자에 맞춰 쳐내기</span><kbd>SPACE</kbd>
+      </button>
+      <aside class="score-panel" aria-label="게임 점수">
+        <p class="eyebrow">PLAYER</p>
+        <div class="score-line"><span>점수</span><b id="scoreValue">0000</b></div>
         <button class="start-button" id="startButton" type="button">게임 시작 <span>▶</span></button>
-        <p class="key-hint">스페이스바 또는 박자 누르기 버튼</p>
       </aside>
+      <label class="reference-toggle" for="showReferencePoints">
+        <input id="showReferencePoints" type="checkbox">
+        <span>판정 범위 보기</span>
+      </label>
     </main>
     <section class="result-panel" id="resultPanel" hidden>
-      <div class="result-card"><div class="result-star">✦</div><p class="eyebrow">PLAY RESULT</p><h2 id="resultTitle">플레이 완료!</h2><p id="resultSummary"></p><div class="result-actions"><button id="retryButton" type="button">한 번 더</button><button id="selectSongButton" type="button">곡 선택</button></div></div>
+      <div class="result-card">
+        <div class="result-star">★</div>
+        <p class="eyebrow">PLAY RESULT</p>
+        <h2 id="resultTitle">플레이 완료!</h2>
+        <p class="result-accuracy" id="resultAccuracy">0%</p>
+        <p id="resultSummary"></p>
+        <div class="result-actions">
+          <button id="retryButton" type="button">다시 하기</button>
+          <button id="selectSongButton" type="button">곡 선택</button>
+        </div>
+      </div>
     </section>
   </div>
   <script src="game.js"></script>

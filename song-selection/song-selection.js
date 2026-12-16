@@ -1,9 +1,9 @@
 const songs = [
-  { title: '별빛 받아쓰기', icon: '✦', bpm: 82 },
-  { title: '숫자 별자리', icon: '☼', bpm: 88 },
-  { title: '우주 산책', icon: '☾', bpm: 94 },
-  { title: '분수 행진곡', icon: '♫', bpm: 100 },
-  { title: '번개 리듬', icon: '⚡', bpm: 108 },
+  { title: '별빛 받아쓰기', icon: '✦', bpm: 82, rhythm: "starlight" },
+  { title: '숫자 별자리', icon: '☼', bpm: 88, rhythm: "star-train" },
+  { title: '우주 산책', icon: '☾', bpm: 94, rhythm: "cloud-dance" },
+  { title: '분수 행진곡', icon: '♫', bpm: 100, rhythm: "fraction-beat" },
+  { title: '번개 리듬', icon: '⚡', bpm: 108, rhythm: "night-run" },
 ];
 const difficulties = [
   { name: '쉬움', bpmOffset: -12, description: '천천히 익혀요' },
@@ -74,7 +74,7 @@ startButton.addEventListener('click', () => {
   if (!selectedSong) return;
   const difficulty = difficulties.find((item) => item.name === selectedDifficulty);
   const bpm = Math.max(50, selectedSong.bpm + difficulty.bpmOffset);
-  const params = new URLSearchParams({ song: selectedSong.title, difficulty: difficulty.name, bpm: String(bpm) });
+  const params = new URLSearchParams({ song: selectedSong.title, difficulty: difficulty.name, bpm: String(bpm), rhythm: selectedSong.rhythm });
   window.location.href = `../game/game.html?${params.toString()}`;
 });
 
