@@ -19,7 +19,7 @@ button, a { font: inherit; }
 .lane-glow { position: absolute; inset: 0; background: linear-gradient(90deg, #c35dff66, #8a70ff 44%, #ffc95c); opacity: .55; }
 .beat-marker { position: absolute; z-index: 2; top: -3px; bottom: -3px; left: 22%; width: 4px; background: #fff1a8; box-shadow: 0 0 15px 4px #ffd66e; }
 .avatar { position: absolute; z-index: 2; bottom: 23%; left: 8%; width: clamp(190px, 25vw, 350px); height: clamp(255px, 49vh, 480px); display: grid; place-items: end center; }
-.avatar-sprite { width: 100%; height: 100%; background-image: url("../src/avatar-actions.png"); background-repeat: no-repeat; background-size: 200% 200%; background-position: 0 0; image-rendering: pixelated; filter: drop-shadow(0 12px 18px #100b2080); transition: filter .12s; }
+.avatar-sprite { width: 100%; height: 100%; background-image: url("../src/avatar-actions.png?v=cefb26f"); background-repeat: no-repeat; background-size: 200% 200%; background-position: 0 0; image-rendering: pixelated; filter: drop-shadow(0 12px 18px #100b2080); transition: filter .12s; }
 .avatar.is-striking { transform: translate(32px, 12px) scale(1.04); transform-origin: bottom left; }
 .avatar.is-striking .avatar-sprite { background-position: 100% 100%; filter: drop-shadow(0 0 18px #ffd66e); animation: strike .5s ease-out; }
 .avatar-shadow { position: absolute; z-index: -1; bottom: 0; left: 13%; width: 76%; height: 24px; background: #0b08148c; border-radius: 50%; filter: blur(5px); }
@@ -100,9 +100,9 @@ button, a { font: inherit; }
 .impact.good { color: #a9d7ff; }
 .impact.miss { color: #ff8296; }
 /* 기본 자세는 오른쪽을 보고, 공격과 피격은 각각 생성한 포즈 이미지를 쓴다. */
-.avatar-sprite { background-image: url("../src/avatar-directions.png"); background-position: 100% 0%; }
-.avatar.is-striking .avatar-sprite { background-image: url("../src/avatar-attack.png"); background-size: auto 100%; background-position: center; background-repeat: no-repeat; animation: none; }
-.avatar.is-damaged .avatar-sprite { background-image: url("../src/avatar-damage.png"); background-size: auto 100%; background-position: center; background-repeat: no-repeat; animation: none; filter: drop-shadow(0 0 18px #ff8296); }
+.avatar-sprite { background-image: url("../src/avatar-directions.png?v=cefb26f"); background-position: 100% 0%; }
+.avatar.is-striking .avatar-sprite { background-image: url("../src/avatar-attack.png?v=cefb26f"); background-size: auto 100%; background-position: center; background-repeat: no-repeat; animation: none; }
+.avatar.is-damaged .avatar-sprite { background-image: url("../src/avatar-damage.png?v=cefb26f"); background-size: auto 100%; background-position: center; background-repeat: no-repeat; animation: none; filter: drop-shadow(0 0 18px #ff8296); }
 .beat-marker { left: 0; width: 5px; box-shadow: 0 0 18px 6px #ffd66e; }
 .beat-marker::before { position: absolute; top: -2px; bottom: -2px; left: -26px; width: 54px; content: ""; background: #ffd66e30; filter: blur(5px); }
 .impact.perfect { color: #ffe276; }
@@ -127,4 +127,3 @@ button, a { font: inherit; }
 .game-arena.show-reference-points .range-legend { opacity: 1; visibility: visible; }
 .range-legend span { padding: 4px 6px; color: #201831; font-size: 8px; font-weight: 900; }
 .legend-perfect { background: #ffe276; }.legend-great { background: #8dffbf; }.legend-good { background: #a9d7ff; }.legend-miss { background: #ff9aa8; }
-
