@@ -431,10 +431,3 @@ startButton.addEventListener("click", startGame);
 updateScore();
 startGame();
 
-
-
-
-
-
-
-
