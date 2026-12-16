@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>리듬 스테이지 | 리듬광장</title>
+  <link rel="stylesheet" href="game.css">
+</head>
+<body>
+  <div class="game-shell">
+    <header class="topbar">
+      <a class="brand" href="../home/home.html"><span class="brand-mark">♫</span> 리듬광장</a>
+      <a class="back-link" id="backToSongs" href="../song-selection/song-selection.html">← 곡 선택</a>
+    </header>
+    <main class="game-layout">
+      <section class="play-area">
+        <div class="track-info"><span class="subject-tag">RHYTHM</span><div><h1 id="songTitle">별빛 받아쓰기</h1><p id="difficultyLabel">쉬움 · 82 BPM</p></div><span class="question-counter" id="beatCounter">0 / 24</span></div>
+        <div class="rhythm-stage">
+          <div class="beat-orb" id="beatOrb"><span>♫</span></div>
+          <p class="beat-label" id="beatLabel">게임 시작을 눌러 준비하세요</p>
+          <div class="beat-track"><span class="beat-marker"></span><span class="beat-progress" id="beatProgress"></span></div>
+        </div>
+        <section class="tap-panel">
+          <p class="eyebrow">FEEL THE BEAT</p>
+          <h2>빛이 맞춰지는 순간 눌러요</h2>
+          <p>박자에 가까울수록 높은 점수를 얻어요.</p>
+          <button class="tap-button" id="tapButton" type="button" disabled><span>♫</span> 박자 누르기 <kbd>SPACE</kbd></button>
+          <p class="tap-feedback" id="tapFeedback" role="status">시작 버튼을 누르면 카운트가 시작돼요.</p>
+        </section>
+      </section>
+      <aside class="score-panel">
+        <div class="score-avatar"><img src="../src/avatar-pixel.png" alt="별 후드티 도트 아바타"></div>
+        <p class="eyebrow">PLAYER SCORE</p>
+        <div class="score-number" id="scoreValue">0000</div>
+        <div class="score-line"><span>성공한 박자</span><b id="hitValue">0</b></div>
+        <div class="score-line"><span>최고 콤보</span><b id="comboValue">0</b></div>
+        <button class="start-button" id="startButton" type="button">게임 시작 <span>▶</span></button>
+        <p class="key-hint">스페이스바 또는 박자 누르기 버튼</p>
+      </aside>
+    </main>
+    <section class="result-panel" id="resultPanel" hidden>
+      <div class="result-card"><div class="result-star">✦</div><p class="eyebrow">PLAY RESULT</p><h2 id="resultTitle">플레이 완료!</h2><p id="resultSummary"></p><div class="result-actions"><button id="retryButton" type="button">한 번 더</button><button id="selectSongButton" type="button">곡 선택</button></div></div>
+    </section>
+  </div>
+  <script src="game.js"></script>
+</body>
+</html>

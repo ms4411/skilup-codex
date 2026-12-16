@@ -4,6 +4,10 @@ let noticeTimer;
 // 아직 만들어지지 않은 화면은 안내 메시지로 알려준다.
 document.querySelectorAll('[data-page]').forEach((button) => {
   button.addEventListener('click', () => {
+    if (button.dataset.page === '곡 선택') {
+      window.location.href = '../song-selection/song-selection.html';
+      return;
+    }
     notice.textContent = `${button.dataset.page} 화면은 다음 작업에서 연결할게요.`;
     notice.classList.add('show');
     window.clearTimeout(noticeTimer);

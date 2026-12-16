@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>곡 선택 | 리듬광장</title>
+  <link rel="stylesheet" href="song-selection.css">
+</head>
+<body>
+  <div class="screen-shell">
+    <header class="topbar">
+      <a class="brand" href="../home/home.html"><span class="brand-mark">♫</span> 리듬광장</a>
+      <a class="back-link" href="../home/home.html">← 홈으로</a>
+    </header>
+    <main class="selection-layout">
+      <section class="selection-main">
+        <p class="eyebrow">CHOOSE YOUR BEAT</p>
+        <h1>곡과 난이도를 골라요.</h1>
+        <p class="intro">마음에 드는 곡을 선택한 뒤 도전할 난이도를 정하세요.</p>
+        <div class="song-heading"><h2>곡 목록</h2><span id="songCount"></span></div>
+        <div class="song-list" id="songList" aria-live="polite"></div>
+      </section>
+      <aside class="selection-side">
+        <div class="mini-avatar"><img src="../src/avatar-pixel.png" alt="별 후드티 도트 아바타"></div>
+        <p class="eyebrow">READY TO PLAY</p>
+        <h2>도전을 준비해요</h2>
+        <p class="side-copy">곡과 난이도를 정하면 리듬 스테이지가 시작돼요.</p>
+        <div class="chosen-song" id="chosenSong">곡을 선택해 주세요</div>
+        <p class="difficulty-label">난이도</p>
+        <div class="difficulty-list" id="difficultyList" aria-label="난이도 선택"></div>
+        <button class="start-button" id="startGame" type="button" disabled>곡 선택하기 <span>↗</span></button>
+      </aside>
+    </main>
+  </div>
+  <script src="song-selection.js"></script>
+</body>
+</html>
