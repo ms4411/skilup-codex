@@ -109,3 +109,55 @@ body { background-color: #ebe5ff; background-image: repeating-linear-gradient(0d
 .avatar-page-button { all: unset; }
 @media (max-width: 680px) { .avatar-wrap { left: calc(50% - 34px); }.avatar-name { left: 190px; bottom: 170px; padding: 6px 8px; font-size: 9px; } }
 @media (max-width: 390px) { .avatar-wrap { left: calc(50% - 50px); }.avatar-name { left: 180px; bottom: 175px; padding: 5px 7px; font-size: 8px; } }
+
+/* 아바타를 방 안에서 움직이고 방향별 스프라이트로 표현한다. */
+.avatar-wrap { top: 49%; bottom: auto; left: 50%; width: 300px; height: 350px; transform: translate(calc(-50% + var(--move-x, 0px)), calc(-50% + var(--move-y, 0px))); transition: transform 900ms cubic-bezier(.22,.75,.28,1); will-change: transform; }
+.avatar-art { position: absolute; top: auto; left: 50%; bottom: 20px; width: 270px; height: 320px; background-image: url("../src/avatar-directions.png"); background-repeat: no-repeat; background-size: 200% 200%; background-position: 100% 100%; image-rendering: pixelated; transform: translateX(-50%); }
+.avatar-art[data-direction="up"] { background-position: 0 0; }.avatar-art[data-direction="right"] { background-position: 100% 0; }.avatar-art[data-direction="left"] { background-position: 0 100%; }.avatar-art[data-direction="down"] { background-position: 100% 100%; }
+.avatar-art.is-moving { animation: pixel-walk 260ms steps(2, end) infinite; }
+.avatar-name { left: 280px; right: auto; top: 50%; bottom: auto; transform: translateY(-50%); }
+@keyframes pixel-walk { 50% { translate: 0 -4px; } }
+@media (max-width: 680px) { .avatar-wrap { top: 46%; left: 50%; width: 250px; height: 310px; }.avatar-art { bottom: 18px; width: 220px; height: 280px; }.avatar-name { display: none; } }
+@media (max-width: 390px) { .avatar-wrap { top: 46%; left: 50%; width: 220px; height: 280px; transform: translate(calc(-50% + var(--move-x, 0px)), calc(-50% + var(--move-y, 0px))); }.avatar-art { bottom: 14px; width: 195px; height: 252px; } }
+
+/* 정사각형 스프라이트 칸을 그대로 보여 찌그러짐을 막는다. */
+.avatar-wrap { width: 340px; height: 360px; transition: transform var(--move-duration, 1000ms) cubic-bezier(.22,.75,.28,1); }
+.avatar-art { width: 320px; height: 320px; bottom: 18px; background-size: 200% 200%; }
+@media (max-width: 680px) { .avatar-wrap { width: 270px; height: 310px; }.avatar-art { width: 250px; height: 250px; bottom: 16px; } }
+@media (max-width: 390px) { .avatar-wrap { width: 240px; height: 280px; }.avatar-art { width: 220px; height: 220px; bottom: 14px; } }
+
+/* 스프라이트 비율을 보존하고 좌표 이동을 브라우저가 부드럽게 보간하게 한다. */
+.avatar-wrap { left: calc(50% + var(--move-x, 0px)); top: calc(49% + var(--move-y, 0px)); transform: translate(-50%, -50%); transition: left var(--move-duration, 1100ms) cubic-bezier(.22,.75,.28,1), top var(--move-duration, 1100ms) cubic-bezier(.22,.75,.28,1); }
+.avatar-art { width: 320px; height: 320px; background-size: 200% 200%; }
+@media (max-width: 900px) { .avatar-name { display: none; } }
+@media (max-width: 680px) { .avatar-wrap { left: calc(50% + var(--move-x, 0px)); top: calc(46% + var(--move-y, 0px)); width: 270px; height: 310px; transform: translate(-50%, -50%); }.avatar-art { width: 250px; height: 250px; } }
+@media (max-width: 390px) { .avatar-wrap { left: calc(50% + var(--move-x, 0px)); top: calc(46% + var(--move-y, 0px)); width: 240px; height: 280px; transform: translate(-50%, -50%); }.avatar-art { width: 220px; height: 220px; } }
+@media (max-width: 900px) { .avatar-art { width: 250px; height: 250px; } }
+
+/* 위치값을 직접 전환해 아바타 이동이 확실히 보이게 한다. */
+.avatar-wrap { left: 50%; top: 49%; bottom: auto; transform: translate(-50%, -50%); transition: left 1100ms ease-in-out, top 1100ms ease-in-out; }
+@media (max-width: 680px) { .avatar-wrap { left: 50%; top: 46%; transform: translate(-50%, -50%); } }
+@media (max-width: 390px) { .avatar-wrap { left: 50%; top: 46%; transform: translate(-50%, -50%); } }
+
+/* 방은 메뉴 너비의 3분의 1로 배치한다. */
+.home-layout { grid-template-columns: minmax(0, 1fr) minmax(0, 3fr); }
+@media (max-width: 900px) { .home-layout { grid-template-columns: minmax(190px, 1fr) minmax(0, 3fr); } }
+@media (max-width: 680px) { .home-layout { grid-template-columns: 1fr; } }
+
+/* 아바타는 고정 위치에 두고 호버 액션 이미지만 부드럽게 교체한다. */
+.avatar-wrap { left: 50%; top: 49%; bottom: auto; width: 300px; height: 360px; transform: translate(-50%, -50%); transition: none; }
+.avatar-art { position: absolute; top: auto; left: 50%; bottom: 18px; width: 230px; height: 230px; overflow: visible; background: none; transform: translateX(-50%); image-rendering: pixelated; }
+.avatar-art::before { position: absolute; content: ""; inset: 0; background: url("../src/avatar-pixel.png") center / contain no-repeat; image-rendering: pixelated; opacity: 1; transition: opacity 180ms ease; }
+.avatar-action-sprite { position: absolute; inset: 0; background-image: url("../src/avatar-actions.png"); background-repeat: no-repeat; background-size: 200% 200%; opacity: 0; transform: translateY(5px) scale(.98); transition: opacity 180ms ease, transform 220ms ease; image-rendering: pixelated; }
+.avatar-art[data-action="jump"] .avatar-action-sprite { background-position: 0 0; }
+.avatar-art[data-action="cheer"] .avatar-action-sprite { background-position: 100% 0; }
+.avatar-art[data-action="wave"] .avatar-action-sprite { background-position: 0 100%; }
+.avatar-art[data-action="outfit"] .avatar-action-sprite { background-position: 100% 100%; }
+.avatar-art[data-action]::before { opacity: 0; }
+.avatar-art[data-action] .avatar-action-sprite { opacity: 1; transform: translateY(0) scale(1); }
+.avatar-art.is-acting .avatar-action-sprite { animation: action-bounce 430ms ease-in-out; }
+.avatar-name { display: none; }
+@keyframes action-bounce { 50% { translate: 0 -8px; } }
+@media (max-width: 900px) { .avatar-wrap { width: 240px; height: 300px; }.avatar-art { width: 170px; height: 170px; } }
+@media (max-width: 680px) { .avatar-wrap { width: 300px; height: 320px; top: 46%; }.avatar-art { width: 250px; height: 250px; bottom: 14px; } }
+@media (max-width: 390px) { .avatar-wrap { width: 260px; height: 290px; top: 46%; }.avatar-art { width: 220px; height: 220px; bottom: 12px; } }

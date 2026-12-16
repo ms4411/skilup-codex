@@ -22,7 +22,7 @@
         <span class="room-note note-a">♪</span><span class="room-note note-b">♫</span><span class="room-note note-c">✧</span>
         <div class="avatar-wrap" aria-label="리듬광장 아바타">
           <div class="avatar-shadow"></div>
-          <img class="avatar-art" src="../src/avatar-pixel.png" alt="별 장식 보라색 후드티를 입은 도트 아바타">
+          <div class="avatar-art" id="avatarCharacter" role="img" aria-label="별 후드티 도트 아바타"><div class="avatar-action-sprite"></div></div>
         </div>
       </section>
 
@@ -30,11 +30,11 @@
         <div class="avatar-summary">
           <div class="summary-copy"><b>리듬 새싹 <span>Lv. 03</span></b></div>
         </div>
-        <button class="menu-button" type="button" data-page="아바타 페이지"><span class="menu-symbol my-symbol">✦</span><span class="menu-copy"><b>아바타 페이지</b><small>아바타 정보를 자세히 봐요</small></span><span class="menu-arrow">↗</span></button>
-        <button class="menu-button play-button" type="button" data-page="곡 선택"><span class="menu-symbol">▶</span><span class="menu-copy"><b>게임 시작</b><small>과목과 곡을 골라요</small></span><span class="menu-arrow">↗</span></button>
-        <button class="menu-button" type="button" data-page="랭킹"><span class="menu-symbol rank-symbol">♛</span><span class="menu-copy"><b>랭킹</b><small>내 점수를 확인해요</small></span><span class="menu-arrow">›</span></button>
-        <button class="menu-button" type="button" data-page="광장"><span class="menu-symbol plaza-symbol">☻</span><span class="menu-copy"><b>광장</b><small>친구들과 만나요</small></span><span class="menu-arrow">›</span></button>
-        <button class="menu-button" type="button" data-page="마이페이지"><span class="menu-symbol my-symbol">✿</span><span class="menu-copy"><b>아바타 꾸미기</b><small>내 모습 바꾸기</small></span><span class="menu-arrow">›</span></button>
+        <button class="menu-button" type="button" data-page="아바타 페이지" data-avatar-action="outfit"><span class="menu-symbol my-symbol">✦</span><span class="menu-copy"><b>아바타 페이지</b><small>아바타 정보를 자세히 봐요</small></span><span class="menu-arrow">↗</span></button>
+        <button class="menu-button play-button" type="button" data-page="곡 선택" data-avatar-action="jump"><span class="menu-symbol">▶</span><span class="menu-copy"><b>게임 시작</b><small>과목과 곡을 골라요</small></span><span class="menu-arrow">↗</span></button>
+        <button class="menu-button" type="button" data-page="랭킹" data-avatar-action="cheer"><span class="menu-symbol rank-symbol">♛</span><span class="menu-copy"><b>랭킹</b><small>내 점수를 확인해요</small></span><span class="menu-arrow">›</span></button>
+        <button class="menu-button" type="button" data-page="광장" data-avatar-action="wave"><span class="menu-symbol plaza-symbol">☻</span><span class="menu-copy"><b>광장</b><small>친구들과 만나요</small></span><span class="menu-arrow">›</span></button>
+        <button class="menu-button" type="button" data-page="마이페이지" data-avatar-action="outfit"><span class="menu-symbol my-symbol">✿</span><span class="menu-copy"><b>아바타 꾸미기</b><small>내 모습 바꾸기</small></span><span class="menu-arrow">›</span></button>
       </aside>
     </main>
     <div class="home-footer"><span>리듬광장</span><i>·</i> 배우는 즐거움에 리듬을 더하다</div>
@@ -43,6 +43,9 @@
   <script src="메인화면.js"></script>
 </body>
 </html>
+
+
+
 
 
 
